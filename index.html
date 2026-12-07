@@ -188,6 +188,11 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 5px #ff9f4333;transform:
   body{background:#fff}
   .card{box-shadow:none;border:0}
 }
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:10;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:var(--sun);font-size:24px;cursor:pointer;box-shadow:0 6px 0 #d9a800,0 10px 20px #0002;transition:transform .15s}
+.music-btn:hover{transform:scale(1.08)}
+.music-btn:active{transform:translateY(3px)}
+.music-btn.playing{animation:spin 6s linear infinite}
+@media print{.music-btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -277,6 +282,9 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 5px #ff9f4333;transform:
   <div class="footer">Belajar budaya itu seru! 🌈 Menghargai kebinekaan • Mengenal kegiatan ekonomi 🌱</div>
 </main>
 
+<audio id="bgm" loop preload="auto" src="Children_s_Music___Happy_Upbeat_Music__Instrumental_Music_For_Kids_.mp3"></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Nyalakan atau matikan musik" title="Musik">🎵</button>
+
 <script>
 "use strict";
 const qs=[
@@ -311,6 +319,7 @@ $("begin").onclick=()=>{
   $("quiz").classList.remove("hidden");
   buildStars();
   render();
+  playMusic();
 };
 $("student").onkeydown=e=>{if(e.key==="Enter")$("begin").click();};
 
@@ -388,6 +397,21 @@ function showResult(){
   window.scrollTo({top:0,behavior:"smooth"});
   if(score>=70) confettiBurst();
 }
+
+/* Musik latar */
+const bgm=$("bgm"), musicBtn=$("musicBtn");
+bgm.volume=0.35;
+function setMusicUI(on){
+  musicBtn.textContent=on?"🎵":"🔇";
+  musicBtn.classList.toggle("playing",on);
+}
+function playMusic(){
+  bgm.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false));
+}
+musicBtn.onclick=()=>{
+  if(bgm.paused){playMusic();}
+  else{bgm.pause();setMusicUI(false);}
+};
 
 $("print").onclick=()=>window.print();
 $("restart").onclick=()=>{
