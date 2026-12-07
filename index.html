@@ -282,7 +282,9 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 5px #ff9f4333;transform:
   <div class="footer">Belajar budaya itu seru! 🌈 Menghargai kebinekaan • Mengenal kegiatan ekonomi 🌱</div>
 </main>
 
-<audio id="bgm" loop preload="auto" src="Children_s_Music___Happy_Upbeat_Music__Instrumental_Music_For_Kids_.mp3"></audio>
+<audio id="bgm" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
 <button class="music-btn" id="musicBtn" type="button" aria-label="Nyalakan atau matikan musik" title="Musik">🎵</button>
 
 <script>
@@ -401,13 +403,25 @@ function showResult(){
 /* Musik latar */
 const bgm=$("bgm"), musicBtn=$("musicBtn");
 bgm.volume=0.35;
+bgm.load();
 function setMusicUI(on){
   musicBtn.textContent=on?"🎵":"🔇";
   musicBtn.classList.toggle("playing",on);
 }
 function playMusic(){
-  bgm.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false));
+  const p=bgm.play();
+  if(p&&p.then){
+    p.then(()=>setMusicUI(true)).catch(err=>{
+      console.warn("Musik gagal diputar:",err);
+      setMusicUI(false);
+    });
+  }
 }
+bgm.addEventListener("error",()=>{
+  console.warn("File musik tidak ditemukan. Pastikan musik.mp3 ada di folder yang sama dengan index.html.");
+  musicBtn.textContent="⚠️";
+  musicBtn.title="Musik tidak ditemukan";
+});
 musicBtn.onclick=()=>{
   if(bgm.paused){playMusic();}
   else{bgm.pause();setMusicUI(false);}
