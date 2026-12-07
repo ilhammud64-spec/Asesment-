@@ -1,136 +1,402 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087e9b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7ad3f0">
 <title>Asesmen IPAS - Maras Taun</title>
 <style>
-:root{--navy:#073b55;--blue:#087e9b;--sky:#dff5f8;--green:#27865d;--mint:#e8f7ef;--ink:#173548;--muted:#67808e;--white:#fff;--line:#dce9ed;--gold:#f3c96a;--shadow:0 18px 50px rgba(7,59,85,.12)}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7f7fa 0%,#f7fbfc 48%,#eaf7ef 100%);min-height:100vh}
-button,input{font:inherit}.shell{max-width:900px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);letter-spacing:.04em;font-size:.86rem}.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--blue);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 16px #087e9b44}.tag{font-size:.76rem;color:var(--green);background:#e2f5e9;padding:7px 11px;border-radius:99px;font-weight:750}
-.hero{background:linear-gradient(120deg,#07516d,#078ba0 65%,#27966b);color:#fff;border-radius:26px;padding:28px 30px;position:relative;overflow:hidden;box-shadow:var(--shadow);min-height:210px}.hero:after{content:"";position:absolute;width:270px;height:270px;border:35px solid #ffffff17;border-radius:50%;right:-55px;top:-110px}.hero h1{font-size:clamp(1.45rem,4vw,2.25rem);line-height:1.13;margin:8px 0}.eyebrow{font-size:.75rem;letter-spacing:.15em;font-weight:800;color:#bdebf0}.hero p{max-width:590px;color:#e2f8f8;margin:10px 0 0;line-height:1.6}.hero-art{position:absolute;right:28px;bottom:12px;font-size:66px;opacity:.95;filter:drop-shadow(0 8px 8px #003b4544)}
-.panel{background:#fff;border:1px solid #e5eef0;border-radius:22px;padding:25px;margin-top:18px;box-shadow:var(--shadow)}.section-title{font-size:1.2rem;color:var(--navy);margin:0 0 7px}.sub{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 18px}.field-label{display:block;font-weight:750;margin:0 0 8px}.name-input{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;outline:none;color:var(--ink);background:#fbfefe}.name-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #087e9b18}.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.18s}.btn:disabled{opacity:.42;cursor:not-allowed}.primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #087e9b30}.primary:hover:not(:disabled){background:#066b84;transform:translateY(-1px)}.secondary{background:#edf5f7;color:var(--navy)}.green{background:var(--green);color:white}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:23px}.actions-right{display:flex;gap:10px}.progress-wrap{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.84rem;font-weight:700;margin:0 0 9px}.progress{height:9px;background:#eaf1f3;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#46b985);border-radius:20px;transition:width .25s}.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 14px}.q-number{background:#e3f5f8;color:#087e9b;padding:7px 12px;border-radius:10px;font-weight:850;font-size:.84rem}.topic{color:var(--green);font-size:.8rem;font-weight:800}.question{font-size:clamp(1.12rem,3vw,1.4rem);line-height:1.45;color:var(--navy);margin:0 0 20px}.options{display:grid;gap:11px}.option{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;cursor:pointer;transition:.15s;line-height:1.45}.option:hover{border-color:#8dcbd4;background:#f7fcfd}.option.selected{border-color:var(--blue);background:#eaf8fa;box-shadow:0 0 0 2px #087e9b12}.letter{flex:0 0 29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#edf3f5;color:#426071;font-weight:850;font-size:.84rem}.selected .letter{background:var(--blue);color:#fff}.hint{font-size:.82rem;color:var(--muted);margin:13px 0 0}.hidden{display:none!important}.result-head{text-align:center;padding:10px 0 18px}.trophy{font-size:54px}.score{font-size:3.3rem;font-weight:900;line-height:1;color:var(--blue);margin:8px}.predikat{display:inline-block;background:#e6f6ed;color:#20744d;border-radius:99px;padding:8px 15px;font-weight:850}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f5fafb;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}.stat b{display:block;font-size:1.45rem;color:var(--navy)}.stat span{font-size:.8rem;color:var(--muted)}.review{border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:12px}.review h3{font-size:1rem;margin:0 0 9px;color:var(--navy)}.review p{margin:6px 0;line-height:1.5;font-size:.92rem}.correct{color:#20744d;font-weight:800}.wrong{color:#b34b3f;font-weight:800}.explain{color:#536d79}.footer{text-align:center;color:#76909b;font-size:.78rem;padding:18px 0 0}.notice{background:#fff8e8;border:1px solid #f4e2b6;border-radius:12px;padding:12px 14px;color:#765b22;font-size:.84rem;line-height:1.5;margin-top:16px}
-@media(max-width:600px){.shell{padding:13px 12px 28px}.hero{padding:23px 21px;min-height:205px}.hero-art{font-size:48px;right:18px;bottom:9px;opacity:.55}.panel{padding:19px;border-radius:18px}.actions{align-items:stretch}.actions .btn{padding:12px 14px}.stats{gap:7px}.stat{padding:11px 6px}.stat b{font-size:1.2rem}.tag{font-size:.68rem}}
-@media print{body{background:white}.top,.hero,.actions,.footer button{display:none!important}.shell{max-width:100%;padding:0}.panel{box-shadow:none;border:0}.review{break-inside:avoid}}
+:root{
+  --sky1:#9be7ff; --sky2:#e8fbff; --grass:#8fdc6b; --grass2:#5fbf45;
+  --sun:#ffd23f; --pink:#ff7aa2; --purple:#9b7bff; --orange:#ff9f43; --green:#34c77b;
+  --ink:#2d3e70; --muted:#5f6f9a; --line:#cfe8ff; --white:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,#ffffff 100%);
+  overflow-x:hidden;
+  position:relative;
+  min-height:100vh;
+}
+
+/* ===== Latar dekoratif ===== */
+.scene{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sun{position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,#fff6a8 0%,var(--sun) 60%,#ffc107 100%);
+  box-shadow:0 0 60px 20px #fff3a055;animation:spin 40s linear infinite}
+.sun::after{content:"";position:absolute;inset:-18px;border-radius:50%;
+  background:repeating-conic-gradient(#ffe36a33 0 10deg,transparent 10deg 20deg)}
+.cloud{position:absolute;background:#fff;border-radius:100px;opacity:.95;
+  box-shadow:inset 0 -8px 0 #e6f6ff;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:150%;left:15%;top:-70%}
+.cloud::after{width:40%;height:120%;right:12%;top:-50%}
+.c1{width:150px;height:50px;top:12%;left:-180px;animation-duration:45s}
+.c2{width:110px;height:38px;top:30%;left:-140px;animation-duration:60s;animation-delay:-20s}
+.c3{width:180px;height:60px;top:58%;left:-200px;animation-duration:75s;animation-delay:-40s;opacity:.7}
+.hill{position:absolute;bottom:-60px;left:-10%;width:120%;height:220px;border-radius:50% 50% 0 0;
+  background:linear-gradient(var(--grass),var(--grass2));box-shadow:inset 0 12px 0 #b6f09a}
+.hill.h2{left:40%;width:90%;height:160px;bottom:-40px;background:linear-gradient(#a8e88a,#6fcf55)}
+.flower{position:absolute;bottom:22px;font-size:26px;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.bird{position:absolute;font-size:22px;animation:fly 18s linear infinite}
+.star-bg{position:absolute;font-size:16px;color:#fff;animation:twinkle 2.4s ease-in-out infinite}
+
+/* ===== Konten ===== */
+.wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding:18px 14px 60px}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border-radius:999px;padding:8px 16px;
+  font-weight:800;color:var(--purple);box-shadow:0 6px 0 #cfd8ff;
+  margin-bottom:14px;animation:bob 3s ease-in-out infinite
+}
+
+.hero{
+  position:relative;overflow:hidden;border-radius:30px;padding:26px 26px 30px;color:#fff;
+  background:linear-gradient(120deg,var(--pink),var(--purple) 55%,#4fb3ff);
+  box-shadow:0 10px 0 #6f5ad6,0 20px 40px #6f5ad655;
+}
+.hero small{background:#ffffff33;border-radius:999px;padding:5px 12px;font-weight:800;letter-spacing:.5px}
+.hero h1{font-size:clamp(26px,5.2vw,40px);line-height:1.2;margin:14px 0 10px;text-shadow:0 4px 0 #5a3fc0}
+.hero p{line-height:1.55;max-width:600px;margin:0;font-size:16px;color:#fff6ff}
+.hero .mascot{position:absolute;right:16px;bottom:8px;font-size:72px;animation:bounce 1.6s ease-in-out infinite;transform-origin:bottom}
+.hero .deco{position:absolute;font-size:22px;animation:twinkle 2s ease-in-out infinite}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff1f}
+
+.card{
+  position:relative;background:var(--white);border-radius:26px;padding:24px;margin-top:18px;
+  border:3px solid var(--line);box-shadow:0 8px 0 #bfdcff,0 16px 30px #5f8fd022;
+  animation:popIn .5s cubic-bezier(.2,1.4,.5,1) both
+}
+.card h2{color:var(--purple);margin:0 0 8px;font-size:clamp(20px,3.6vw,26px)}
+.muted{color:var(--muted);font-size:15px;line-height:1.6}
+.label{display:block;font-weight:800;margin:16px 0 8px;color:var(--ink)}
+input{
+  width:100%;padding:14px 16px;border:3px solid var(--line);border-radius:18px;
+  font:inherit;font-size:17px;color:var(--ink);background:#f7fbff;outline:none;transition:.2s
+}
+input:focus{border-color:var(--orange);box-shadow:0 0 0 5px #ff9f4333;transform:scale(1.01)}
+.note{
+  background:linear-gradient(90deg,#fff7d6,#ffeccc);border-radius:18px;padding:13px 15px;
+  font-size:14px;margin-top:16px;color:#7a5a12;border:2px dashed #ffc95c
+}
+
+.btn{
+  border:0;border-radius:18px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px;
+  cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;position:relative;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(4px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:var(--orange);color:#fff;box-shadow:0 6px 0 #d9731d}
+.primary:active{box-shadow:0 2px 0 #d9731d}
+.secondary{background:#e9f4ff;color:var(--purple);box-shadow:0 6px 0 #b9d6f5}
+.secondary:active{box-shadow:0 2px 0 #b9d6f5}
+.success{background:var(--green);color:#fff;box-shadow:0 6px 0 #1f9c5c}
+.success:active{box-shadow:0 2px 0 #1f9c5c}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.right{display:flex;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+
+/* progres */
+.progressline{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:14px;margin-bottom:10px}
+.track{height:20px;background:#e5f0ff;border-radius:999px;overflow:hidden;border:2px solid var(--line);position:relative}
+.fill{height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,var(--sun),var(--orange),var(--pink));
+  background-size:200% 100%;animation:stripes 1.5s linear infinite;transition:width .6s cubic-bezier(.3,1.5,.5,1)}
+.fill::after{content:"⭐";position:absolute;right:4px;top:-4px;font-size:16px}
+.stars-row{display:flex;justify-content:center;gap:6px;margin-top:12px;font-size:22px}
+.stars-row span{transition:transform .3s,opacity .3s;opacity:.3;filter:grayscale(1)}
+.stars-row span.on{opacity:1;filter:none;animation:pop .5s ease}
+
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px;flex-wrap:wrap;gap:8px}
+.qnum{background:var(--purple);color:#fff;padding:8px 14px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #6f5ad6}
+.topic{font-size:13px;color:var(--green);font-weight:800;background:#e8fbf1;padding:6px 12px;border-radius:999px}
+.question{font-size:clamp(18px,3.4vw,22px);line-height:1.5;color:var(--ink);font-weight:700;animation:fadeUp .4s ease both}
+.choices{display:grid;gap:12px;margin-top:6px}
+.choice{
+  width:100%;text-align:left;display:flex;gap:14px;align-items:center;padding:14px 16px;
+  border:3px solid var(--line);background:#fff;border-radius:20px;color:var(--ink);font:inherit;font-size:16px;
+  line-height:1.45;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s;
+  animation:fadeUp .4s ease both;
+}
+.choice:nth-child(2){animation-delay:.05s}.choice:nth-child(3){animation-delay:.1s}.choice:nth-child(4){animation-delay:.15s}
+.choice:hover{transform:translateX(6px) scale(1.01);border-color:#9fd4ff}
+.choice.active{border-color:var(--green);background:#eafff3;box-shadow:0 5px 0 #b6e8cb;animation:wiggle .4s ease}
+.letter{
+  flex:0 0 36px;height:36px;border-radius:12px;background:#eef5ff;color:var(--purple);
+  display:grid;place-items:center;font-weight:800;font-size:17px;transition:.2s
+}
+.active .letter{background:var(--green);color:#fff;transform:rotate(-8deg) scale(1.1)}
+.hint{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* hasil */
+.resulttop{text-align:center;position:relative}
+.trophy{font-size:70px;display:inline-block;animation:bounce 1.2s ease-in-out infinite}
+.score{font-size:clamp(56px,10vw,76px);font-weight:900;color:var(--orange);text-shadow:0 5px 0 #ffd9a8;line-height:1;margin:6px 0;animation:popIn .6s cubic-bezier(.2,1.6,.5,1) both}
+.grade{display:inline-block;background:linear-gradient(90deg,#d6ffe6,#c8f3ff);color:#1f7a52;border-radius:999px;padding:10px 18px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #9fe0c0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{border-radius:20px;padding:14px 6px;text-align:center;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.06)}
+.stat:nth-child(1){background:#e6fff0}
+.stat:nth-child(2){background:#ffecec}
+.stat:nth-child(3){background:#eef0ff}
+.stat b{display:block;font-size:28px;color:var(--ink)}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.review{border:3px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;background:#fbfdff}
+.review h3{font-size:16px;color:var(--purple);margin:0 0 8px;line-height:1.45}
+.review p{font-size:14px;line-height:1.55;margin:6px 0}
+.ok{color:#1f8a58;font-weight:800}
+.bad{color:#d1496a;font-weight:800}
+.explain{color:#4f6285;background:#f1f6ff;padding:10px 12px;border-radius:14px}
+
+/* confetti */
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:5;pointer-events:none;animation:fall linear forwards}
+
+.footer{text-align:center;color:var(--ink);font-weight:700;font-size:14px;padding-top:22px;opacity:.8}
+
+/* ===== Animasi ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 400px))}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes fly{from{transform:translateX(-80px) translateY(0)}50%{transform:translateX(50vw) translateY(-30px)}to{transform:translateX(110vw) translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes stripes{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media(max-width:560px){
+  .wrap{padding:12px 10px 50px}
+  .card{padding:18px}
+  .hero{padding:22px 20px 80px}
+  .hero .mascot{font-size:56px}
+  .btn{padding:12px 14px}
+  .stats{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .scene,.brand,.hero,.row,.footer,.confetti{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:0}
+}
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="top"><div class="brand"><div class="brand-mark">✦</div><span>RUANG BELAJAR IPAS</span></div><span class="tag">KELAS SD · ASESMEN DIGITAL</span></div>
+
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="bird" style="top:8%">🐦</div>
+  <div class="star-bg" style="top:6%;left:30%">✨</div>
+  <div class="star-bg" style="top:20%;left:68%;animation-delay:-1s">⭐</div>
+  <div class="star-bg" style="top:44%;left:12%;animation-delay:-.6s">✨</div>
+  <div class="hill h2"></div>
+  <div class="hill"></div>
+  <div class="flower" style="left:6%">🌸</div>
+  <div class="flower" style="left:22%;animation-delay:-1s">🌻</div>
+  <div class="flower" style="left:48%;animation-delay:-2s">🌼</div>
+  <div class="flower" style="left:74%;animation-delay:-.5s">🌷</div>
+  <div class="flower" style="left:91%;animation-delay:-1.5s">🌺</div>
+</div>
+
+<main class="wrap">
+  <div class="brand">🎈 RUANG BELAJAR IPAS 🎈</div>
+
   <header class="hero">
-    <div class="eyebrow">ASESMEN PEMBELAJARAN IPAS</div>
-    <h1>Menjelajahi Kearifan Lokal<br>melalui Tradisi Maras Taun</h1>
-    <p>Mengenal budaya, nilai kebersamaan, dan kegiatan ekonomi masyarakat Belitung. Baca setiap soal dengan teliti dan pilih jawaban terbaik.</p>
-    <div class="hero-art" aria-hidden="true">🌊 🌾</div>
+    <small>ASESMEN PEMBELAJARAN IPAS</small>
+    <h1>Yuk, Jelajahi Kearifan Lokal<br>lewat Tradisi Maras Taun! 🎉</h1>
+    <p>Kita belajar tentang budaya, kebersamaan, dan kegiatan ekonomi masyarakat Belitung.</p>
+    <span class="deco" style="top:14px;left:58%">⭐</span>
+    <span class="deco" style="top:60px;left:72%;animation-delay:-1s">🌟</span>
+    <span class="deco" style="bottom:20px;left:50%;animation-delay:-.5s">✨</span>
+    <div class="mascot">🦁</div>
   </header>
 
-  <section class="panel" id="start">
-    <h2 class="section-title">Selamat datang, peserta didik!</h2>
-    <p class="sub">Isi nama terlebih dahulu sebelum memulai asesmen. Kerjakan 10 soal pilihan ganda secara mandiri.</p>
-    <label class="field-label" for="studentName">Nama lengkap</label>
-    <input class="name-input" id="studentName" type="text" maxlength="60" placeholder="Tuliskan nama kamu..." autocomplete="name">
-    <div class="notice">📌 Setiap jawaban benar bernilai 10 poin. Nilai tertinggi adalah 100. Kamu dapat kembali ke soal sebelumnya sebelum mengumpulkan jawaban.</div>
-    <div class="actions"><span></span><button class="btn primary" id="startBtn">Mulai Asesmen →</button></div>
-  </section>
-
-  <section class="panel hidden" id="quiz">
-    <div class="progress-wrap"><span id="progressText">Soal 1 dari 10</span><span id="progressPct">10%</span></div>
-    <div class="progress"><div class="bar" id="progressBar"></div></div>
-    <div class="q-top"><span class="q-number" id="qNumber">SOAL 01</span><span class="topic" id="topic">Keragaman Budaya</span></div>
-    <h2 class="question" id="question"></h2>
-    <div class="options" id="options"></div>
-    <p class="hint">Pilih satu jawaban yang menurutmu paling tepat.</p>
-    <div class="actions">
-      <button class="btn secondary" id="prevBtn">← Sebelumnya</button>
-      <div class="actions-right"><button class="btn primary" id="nextBtn">Selanjutnya →</button><button class="btn green hidden" id="finishBtn">Selesaikan ✓</button></div>
+  <section class="card" id="start">
+    <h2>Halo, teman hebat! 👋</h2>
+    <p class="muted">Tulis nama lengkapmu dulu ya sebelum mulai. Ada 10 soal pilihan ganda yang menunggu kamu!</p>
+    <label class="label" for="student">Nama lengkap</label>
+    <input id="student" maxlength="60" placeholder="Tulis namamu di sini...">
+    <div class="note">⭐ Setiap jawaban benar bernilai 10 poin. Nilai maksimal 100. Kamu boleh kembali ke soal sebelumnya, lho!</div>
+    <div class="row">
+      <span></span>
+      <button class="btn primary pulse" id="begin">Mulai Petualangan 🚀</button>
     </div>
   </section>
 
-  <section class="panel hidden" id="result">
-    <div class="result-head">
+  <section class="card hidden" id="quiz">
+    <div class="progressline"><span id="progressText"></span><span id="percent"></span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="stars-row" id="stars"></div>
+    <div class="qmeta"><span class="qnum" id="qnum"></span><span class="topic" id="topic"></span></div>
+    <h2 class="question" id="question"></h2>
+    <div class="choices" id="choices"></div>
+    <p class="hint">Pilih satu jawaban yang paling tepat ya! 😊</p>
+    <div class="row">
+      <button class="btn secondary" id="prev">← Sebelumnya</button>
+      <div class="right">
+        <button class="btn primary" id="next">Selanjutnya →</button>
+        <button class="btn success hidden" id="finish">Selesai ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="resulttop">
       <div class="trophy">🏆</div>
-      <h2 class="section-title">Asesmen selesai!</h2>
-      <p class="sub" id="resultName"></p>
-      <div class="score" id="score">0</div>
-      <div class="predikat" id="grade">Terus Semangat!</div>
+      <h2>Hore, asesmen selesai! 🎊</h2>
+      <p class="muted" id="studentResult"></p>
+      <div class="score" id="score"></div>
+      <div class="grade" id="grade"></div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="rightCount">0</b><span>Jawaban benar</span></div>
-      <div class="stat"><b id="wrongCount">0</b><span>Jawaban salah</span></div>
-      <div class="stat"><b>10</b><span>Total soal</span></div>
+      <div class="stat"><b id="correct"></b><span>Jawaban benar ✅</span></div>
+      <div class="stat"><b id="wrong"></b><span>Jawaban salah ❌</span></div>
+      <div class="stat"><b>10</b><span>Total soal 📚</span></div>
     </div>
-    <h2 class="section-title">Pembahasan setiap soal</h2>
-    <p class="sub">Pelajari kembali jawaban dan penjelasan singkat berikut.</p>
-    <div id="reviewList"></div>
-    <div class="actions"><button class="btn secondary" id="printBtn">Cetak Hasil</button><button class="btn primary" id="restartBtn">Ulangi Asesmen ↻</button></div>
+    <h2>Pembahasan setiap soal 🔍</h2>
+    <p class="muted">Yuk, pelajari jawaban yang benar dan penjelasannya.</p>
+    <div id="review"></div>
+    <div class="row">
+      <button class="btn secondary" id="print">Cetak Hasil 🖨️</button>
+      <button class="btn primary" id="restart">Main Lagi ↻</button>
+    </div>
   </section>
-  <div class="footer">Belajar budaya lokal, menghargai kebinekaan, dan mengenal kehidupan masyarakat. 🌱</div>
-</div>
+
+  <div class="footer">Belajar budaya itu seru! 🌈 Menghargai kebinekaan • Mengenal kegiatan ekonomi 🌱</div>
+</main>
+
 <script>
-const questions = [
- {topic:"Keragaman Budaya",q:"Di wilayah manakah tradisi Maras Taun dikenal sebagai tradisi masyarakat Melayu?",a:["Pulau Belitung","Pulau Bali","Pulau Sumatra bagian utara","Pulau Jawa bagian barat"],c:0,e:"Maras Taun merupakan tradisi turun-temurun masyarakat Melayu Belitung."},
- {topic:"Keragaman Budaya",q:"Maras Taun merupakan tradisi yang diwariskan dari generasi ke generasi oleh masyarakat ....",a:["Melayu Belitung","Minangkabau","Betawi","Dayak"],c:0,e:"Tradisi Maras Taun diwariskan secara turun-temurun dalam kehidupan masyarakat Melayu Belitung."},
- {topic:"Keragaman Budaya",q:"Apa hubungan tradisi Maras Taun dengan keragaman budaya Indonesia?",a:["Menunjukkan bahwa setiap daerah memiliki budaya yang perlu dihargai","Membuktikan semua daerah memiliki tradisi yang sama","Mengajarkan kita meninggalkan budaya daerah","Menunjukkan budaya daerah tidak penting"],c:0,e:"Maras Taun adalah salah satu contoh kekayaan budaya daerah yang menjadi bagian dari kebinekaan Indonesia."},
- {topic:"Nilai Kearifan Lokal",q:"Salah satu nilai yang tampak dalam pelaksanaan Maras Taun sebagai ungkapan kepada Tuhan atas hasil yang diperoleh adalah ....",a:["Rasa syukur","Persaingan","Kesombongan","Kemalasan"],c:0,e:"Rasa syukur diwujudkan melalui ungkapan terima kasih atas hasil dan kebaikan yang diterima."},
- {topic:"Nilai Kearifan Lokal",q:"Ketika warga bersama-sama menyiapkan kegiatan Maras Taun, nilai yang ditunjukkan adalah ....",a:["Gotong royong","Mementingkan diri sendiri","Bersaing","Bekerja sendiri-sendiri"],c:0,e:"Gotong royong berarti bekerja bersama untuk menyelesaikan pekerjaan demi kepentingan bersama."},
- {topic:"Nilai Kearifan Lokal",q:"Jika warga perlu menentukan persiapan acara bersama, cara yang sesuai dengan nilai musyawarah adalah ....",a:["Membicarakan dan menyepakati keputusan bersama","Memutuskan sendiri tanpa mendengar warga","Memaksakan pendapat pribadi","Membiarkan orang lain menyelesaikannya"],c:0,e:"Musyawarah mengutamakan pembicaraan bersama agar keputusan dapat diterima dan dijalankan bersama."},
- {topic:"Nilai Kearifan Lokal",q:"Sikap menjaga alam yang sesuai dengan kearifan lokal adalah ....",a:["Menjaga kebersihan lingkungan dan tidak merusak alam","Membuang sampah ke sungai","Merusak tanaman di sekitar kampung","Mengambil hasil alam tanpa peduli kelestariannya"],c:0,e:"Menjaga alam berarti merawat lingkungan agar tetap bersih dan lestari."},
- {topic:"Nilai Kearifan Lokal",q:"Dalam semangat Sepintu Sedulang, warga dapat mempererat kebersamaan melalui kegiatan ....",a:["Makan bersama dan saling berbagi hidangan","Makan sendiri-sendiri dan tidak berbagi","Menyimpan semua makanan untuk diri sendiri","Menghindari kegiatan bersama"],c:0,e:"Sepintu Sedulang menggambarkan kebersamaan dan semangat berbagi, salah satunya melalui makan bersama."},
- {topic:"Kegiatan Ekonomi",q:"Dalam kegiatan ekonomi masyarakat, petani yang menanam dan menghasilkan padi disebut ....",a:["Produsen","Konsumen","Pembeli","Penonton"],c:0,e:"Petani menjadi produsen karena menghasilkan padi melalui kegiatan bercocok tanam."},
- {topic:"Kegiatan Ekonomi",q:"Setelah panen, hasil padi dapat masuk ke alur kegiatan ekonomi. Contoh pelaku ekonomi lain yang mendukung kehidupan masyarakat dan tradisi lokal adalah ....",a:["Pedagang makanan tradisional, pelaku wisata, dan ekonomi kreatif","Orang yang merusak lingkungan","Orang yang tidak melakukan kegiatan ekonomi","Hanya penonton kegiatan"],c:0,e:"Hasil panen dapat diteruskan melalui penjualan, sementara pedagang makanan seperti gangan dan lakso serta pelaku wisata dan ekonomi kreatif ikut menggerakkan ekonomi masyarakat."}
+"use strict";
+const qs=[
+{t:"Keragaman Budaya",q:"Di wilayah manakah tradisi Maras Taun dikenal sebagai tradisi masyarakat Melayu?",a:["Pulau Belitung","Pulau Bali","Pulau Jawa","Pulau Kalimantan"],c:0,e:"Maras Taun dikenal sebagai tradisi masyarakat Melayu di Pulau Belitung."},
+{t:"Keragaman Budaya",q:"Maras Taun merupakan tradisi yang diwariskan secara turun-temurun oleh masyarakat ....",a:["Melayu Belitung","Minangkabau","Betawi","Dayak"],c:0,e:"Maras Taun merupakan tradisi turun-temurun masyarakat Melayu Belitung."},
+{t:"Keragaman Budaya",q:"Apa hubungan tradisi Maras Taun dengan keragaman budaya Indonesia?",a:["Menunjukkan bahwa setiap daerah memiliki budaya yang perlu dihargai.","Membuktikan semua daerah memiliki tradisi yang sama.","Mengajarkan masyarakat meninggalkan budaya daerah.","Menunjukkan budaya daerah tidak penting."],c:0,e:"Maras Taun menunjukkan kekayaan budaya daerah yang perlu dihargai sebagai bagian dari keragaman Indonesia."},
+{t:"Nilai Kearifan Lokal",q:"Salah satu nilai yang ditunjukkan dalam pelaksanaan Maras Taun sebagai ungkapan terima kasih atas hasil yang diperoleh adalah ....",a:["Persaingan","Rasa syukur","Kesombongan","Kemalasan"],c:1,e:"Rasa syukur merupakan ungkapan terima kasih atas hasil dan kebaikan yang diperoleh."},
+{t:"Nilai Kearifan Lokal",q:"Ketika warga bersama-sama menyiapkan kegiatan Maras Taun, nilai yang ditunjukkan adalah ....",a:["Mementingkan diri sendiri","Persaingan","Gotong royong","Bekerja sendiri-sendiri"],c:2,e:"Gotong royong berarti bekerja bersama-sama untuk mencapai tujuan bersama."},
+{t:"Nilai Kearifan Lokal",q:"Jika warga perlu menentukan persiapan acara bersama, cara yang sesuai dengan nilai musyawarah adalah ....",a:["Memutuskan sendiri tanpa mendengar warga.","Membicarakan dan menyepakati keputusan bersama.","Memaksakan pendapat pribadi.","Membiarkan orang lain menyelesaikannya."],c:1,e:"Musyawarah dilakukan dengan berdiskusi dan mendengarkan pendapat untuk mencapai kesepakatan."},
+{t:"Nilai Kearifan Lokal",q:"Sikap menjaga alam yang sesuai dengan kearifan lokal adalah ....",a:["Membuang sampah ke sungai.","Merusak tanaman di sekitar kampung.","Mengambil hasil alam tanpa peduli kelestariannya.","Menjaga kebersihan lingkungan dan tidak merusak alam."],c:3,e:"Menjaga kebersihan dan tidak merusak alam membantu mempertahankan lingkungan agar tetap lestari."},
+{t:"Nilai Kearifan Lokal",q:"Dalam semangat Sepintu Sedulang, warga dapat mempererat kebersamaan melalui kegiatan ....",a:["Makan bersama dan saling berbagi hidangan.","Makan sendiri-sendiri dan tidak berbagi.","Menyimpan semua makanan untuk diri sendiri.","Menghindari kegiatan bersama."],c:0,e:"Sepintu Sedulang mencerminkan kebersamaan dan semangat berbagi, termasuk melalui makan bersama."},
+{t:"Kegiatan Ekonomi",q:"Dalam kegiatan ekonomi masyarakat, petani yang menanam dan menghasilkan padi disebut ....",a:["Konsumen","Produsen","Pembeli","Penonton"],c:1,e:"Petani disebut produsen karena menghasilkan padi melalui kegiatan pertanian."},
+{t:"Kegiatan Ekonomi",q:"Selain petani, pelaku ekonomi yang mendukung kegiatan masyarakat dan tradisi lokal adalah ....",a:["Orang yang merusak lingkungan.","Orang yang tidak melakukan kegiatan ekonomi.","Pedagang makanan tradisional seperti gangan dan lakso, pelaku wisata, serta ekonomi kreatif.","Hanya penonton kegiatan."],c:2,e:"Pedagang gangan dan lakso, pelaku wisata, serta pelaku ekonomi kreatif turut mendukung kegiatan ekonomi masyarakat."}
 ];
-let current=0, answers=Array(questions.length).fill(null), student="";
+
+let index=0, answers=Array(10).fill(null), name="";
 const $=id=>document.getElementById(id);
-$("startBtn").addEventListener("click",()=>{
- student=$("studentName").value.trim();
- if(!student){$("studentName").focus();$("studentName").style.borderColor="#c75b4c";return;}
- $("start").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuestion();
-});
-$("studentName").addEventListener("input",()=>$("studentName").style.borderColor="");
-function renderQuestion(){
- const item=questions[current], n=current+1;
- $("progressText").textContent=`Soal ${n} dari 10`; $("progressPct").textContent=`${n*10}%`;
- $("progressBar").style.width=`${n*10}%`; $("qNumber").textContent=`SOAL ${String(n).padStart(2,"0")}`;
- $("topic").textContent=item.topic; $("question").textContent=item.q;
- $("options").innerHTML="";
- item.a.forEach((choice,i)=>{
-  const el=document.createElement("button");el.type="button";el.className="option"+(answers[current]===i?" selected":"");
-  el.setAttribute("aria-pressed",answers[current]===i?"true":"false");
-  const letter=document.createElement("span");letter.className="letter";letter.textContent="ABCD"[i];
-  const txt=document.createElement("span");txt.textContent=choice;el.append(letter,txt);
-  el.addEventListener("click",()=>{answers[current]=i;renderQuestion();});$("options").append(el);
- });
- $("prevBtn").disabled=current===0;
- $("nextBtn").classList.toggle("hidden",current===9);$("finishBtn").classList.toggle("hidden",current!==9);
+
+/* Bintang progres */
+function buildStars(){
+  const box=$("stars"); box.innerHTML="";
+  for(let i=0;i<10;i++){const s=document.createElement("span");s.textContent="⭐";box.append(s);}
 }
-$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
-$("nextBtn").addEventListener("click",()=>{if(answers[current]===null){alert("Pilih salah satu jawaban terlebih dahulu.");return;}if(current<9){current++;renderQuestion();}});
-$("finishBtn").addEventListener("click",()=>{
- if(answers[current]===null){alert("Pilih jawaban untuk soal terakhir terlebih dahulu.");return;}
- if(answers.some(a=>a===null)){alert("Masih ada soal yang belum dijawab. Periksa kembali jawabanmu.");return;}
- showResult();
-});
+function updateStars(){
+  [...$("stars").children].forEach((s,i)=>s.classList.toggle("on", answers[i]!==null));
+}
+
+$("begin").onclick=()=>{
+  name=$("student").value.trim();
+  if(!name){alert("Yuk, tulis nama lengkapmu dulu ya! 😊");$("student").focus();return;}
+  $("start").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  buildStars();
+  render();
+};
+$("student").onkeydown=e=>{if(e.key==="Enter")$("begin").click();};
+
+function render(){
+  const q=qs[index], n=index+1;
+  $("progressText").textContent=`Soal ${n} dari 10`;
+  $("percent").textContent=`${n*10}%`;
+  $("fill").style.width=`${n*10}%`;
+  $("qnum").textContent=`SOAL ${String(n).padStart(2,"0")}`;
+  $("topic").textContent=q.t;
+  $("question").textContent=`${n}. ${q.q}`;
+  $("choices").innerHTML="";
+  q.a.forEach((a,i)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="choice"+(answers[index]===i?" active":"");
+    const l=document.createElement("span"); l.className="letter"; l.textContent="ABCD"[i];
+    const tx=document.createElement("span"); tx.textContent=a;
+    b.append(l,tx);
+    b.onclick=()=>{answers[index]=i; render();};
+    $("choices").append(b);
+  });
+  $("prev").disabled=index===0;
+  $("next").classList.toggle("hidden",index===9);
+  $("finish").classList.toggle("hidden",index!==9);
+  updateStars();
+}
+
+$("prev").onclick=()=>{if(index>0){index--;render();}};
+$("next").onclick=()=>{
+  if(answers[index]===null){alert("Pilih jawabanmu dulu ya! 🤔");return;}
+  index++; render();
+};
+$("finish").onclick=()=>{
+  if(answers[index]===null){alert("Pilih jawaban untuk soal terakhir dulu ya! 🤔");return;}
+  if(answers.some(x=>x===null)){alert("Masih ada soal yang belum dijawab. Yuk, cek lagi! 🔎");return;}
+  showResult();
+};
+
+function confettiBurst(){
+  const colors=["#ffd23f","#ff7aa2","#9b7bff","#34c77b","#4fb3ff","#ff9f43"];
+  for(let i=0;i<70;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2.5+Math.random()*2.5)+"s";
+    c.style.animationDelay=(Math.random()*0.8)+"s";
+    document.body.append(c);
+    setTimeout(()=>c.remove(),5500);
+  }
+}
+
 function showResult(){
- let correct=0;questions.forEach((q,i)=>{if(answers[i]===q.c)correct++;});
- const score=correct*10;let grade=score>=90?"Sangat Baik 🌟":score>=80?"Baik 👍":score>=70?"Cukup Baik 🙂":score>=60?"Perlu Berlatih 💪":"Ayo Belajar Lagi 🌱";
- $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
- $("resultName").textContent=`Hasil belajar: ${student}`;$("score").textContent=score;
- $("grade").textContent=grade;$("rightCount").textContent=correct;$("wrongCount").textContent=10-correct;
- $("reviewList").innerHTML="";
- questions.forEach((q,i)=>{
-  const ok=answers[i]===q.c, card=document.createElement("article");card.className="review";
-  const h=document.createElement("h3");h.textContent=`${i+1}. ${q.q}`;
-  const status=document.createElement("p");status.className=ok?"correct":"wrong";status.textContent=ok?"✓ Jawabanmu benar":"✗ Jawabanmu belum tepat";
-  const yours=document.createElement("p");yours.textContent=`Jawaban kamu: ${"ABCD"[answers[i]]}. ${q.a[answers[i]]}`;
-  const right=document.createElement("p");right.className="correct";right.textContent=`Jawaban benar: ${"ABCD"[q.c]}. ${q.a[q.c]}`;
-  const exp=document.createElement("p");exp.className="explain";exp.textContent=`Pembahasan: ${q.e}`;
-  card.append(h,status,yours,right,exp);$("reviewList").append(card);
- });
- window.scrollTo({top:0,behavior:"smooth"});
+  const count=qs.reduce((s,q,i)=>s+(answers[i]===q.c?1:0),0), score=count*10;
+  const grade=score>=90?"Luar Biasa! 🌟":score>=80?"Hebat! 👍":score>=70?"Bagus sekali! 🙂":score>=60?"Terus Semangat! 💪":"Ayo Belajar Lagi! 🌱";
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("studentResult").textContent="Hasil belajar: "+name;
+  $("score").textContent=score;
+  $("grade").textContent=grade;
+  $("correct").textContent=count;
+  $("wrong").textContent=10-count;
+  $("review").innerHTML="";
+  qs.forEach((q,i)=>{
+    const ok=answers[i]===q.c, box=document.createElement("article"); box.className="review";
+    const h=document.createElement("h3"); h.textContent=`${i+1}. ${q.q}`;
+    const s=document.createElement("p"); s.className=ok?"ok":"bad"; s.textContent=ok?"✓ Yey, jawabanmu benar!":"✗ Hampir tepat, coba lagi ya!";
+    const y=document.createElement("p"); y.textContent=`Jawabanmu: ${"ABCD"[answers[i]]}. ${q.a[answers[i]]}`;
+    const r=document.createElement("p"); r.className="ok"; r.textContent=`Jawaban benar: ${"ABCD"[q.c]}. ${q.a[q.c]}`;
+    const e=document.createElement("p"); e.className="explain"; e.textContent="💡 Pembahasan: "+q.e;
+    box.append(h,s,y,r,e);
+    $("review").append(box);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(score>=70) confettiBurst();
 }
-$("restartBtn").addEventListener("click",()=>{current=0;answers=Array(10).fill(null);$("result").classList.add("hidden");$("start").classList.remove("hidden");$("studentName").value=student;$("progressBar").style.width="0";window.scrollTo({top:0,behavior:"smooth"});});
-$("printBtn").addEventListener("click",()=>window.print());
+
+$("print").onclick=()=>window.print();
+$("restart").onclick=()=>{
+  index=0; answers=Array(10).fill(null);
+  $("result").classList.add("hidden");
+  $("start").classList.remove("hidden");
+  $("student").value=name;
+  window.scrollTo({top:0,behavior:"smooth"});
+};
 </script>
 </body>
 </html>
