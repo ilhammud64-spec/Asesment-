@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e9b">
+<title>Asesmen IPAS - Maras Taun</title>
+<style>
+:root{--navy:#073b55;--blue:#087e9b;--sky:#dff5f8;--green:#27865d;--mint:#e8f7ef;--ink:#173548;--muted:#67808e;--white:#fff;--line:#dce9ed;--gold:#f3c96a;--shadow:0 18px 50px rgba(7,59,85,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#e7f7fa 0%,#f7fbfc 48%,#eaf7ef 100%);min-height:100vh}
+button,input{font:inherit}.shell{max-width:900px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);letter-spacing:.04em;font-size:.86rem}.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--blue);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 16px #087e9b44}.tag{font-size:.76rem;color:var(--green);background:#e2f5e9;padding:7px 11px;border-radius:99px;font-weight:750}
+.hero{background:linear-gradient(120deg,#07516d,#078ba0 65%,#27966b);color:#fff;border-radius:26px;padding:28px 30px;position:relative;overflow:hidden;box-shadow:var(--shadow);min-height:210px}.hero:after{content:"";position:absolute;width:270px;height:270px;border:35px solid #ffffff17;border-radius:50%;right:-55px;top:-110px}.hero h1{font-size:clamp(1.45rem,4vw,2.25rem);line-height:1.13;margin:8px 0}.eyebrow{font-size:.75rem;letter-spacing:.15em;font-weight:800;color:#bdebf0}.hero p{max-width:590px;color:#e2f8f8;margin:10px 0 0;line-height:1.6}.hero-art{position:absolute;right:28px;bottom:12px;font-size:66px;opacity:.95;filter:drop-shadow(0 8px 8px #003b4544)}
+.panel{background:#fff;border:1px solid #e5eef0;border-radius:22px;padding:25px;margin-top:18px;box-shadow:var(--shadow)}.section-title{font-size:1.2rem;color:var(--navy);margin:0 0 7px}.sub{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 18px}.field-label{display:block;font-weight:750;margin:0 0 8px}.name-input{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;outline:none;color:var(--ink);background:#fbfefe}.name-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #087e9b18}.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.18s}.btn:disabled{opacity:.42;cursor:not-allowed}.primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #087e9b30}.primary:hover:not(:disabled){background:#066b84;transform:translateY(-1px)}.secondary{background:#edf5f7;color:var(--navy)}.green{background:var(--green);color:white}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:23px}.actions-right{display:flex;gap:10px}.progress-wrap{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.84rem;font-weight:700;margin:0 0 9px}.progress{height:9px;background:#eaf1f3;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#46b985);border-radius:20px;transition:width .25s}.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 14px}.q-number{background:#e3f5f8;color:#087e9b;padding:7px 12px;border-radius:10px;font-weight:850;font-size:.84rem}.topic{color:var(--green);font-size:.8rem;font-weight:800}.question{font-size:clamp(1.12rem,3vw,1.4rem);line-height:1.45;color:var(--navy);margin:0 0 20px}.options{display:grid;gap:11px}.option{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;cursor:pointer;transition:.15s;line-height:1.45}.option:hover{border-color:#8dcbd4;background:#f7fcfd}.option.selected{border-color:var(--blue);background:#eaf8fa;box-shadow:0 0 0 2px #087e9b12}.letter{flex:0 0 29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#edf3f5;color:#426071;font-weight:850;font-size:.84rem}.selected .letter{background:var(--blue);color:#fff}.hint{font-size:.82rem;color:var(--muted);margin:13px 0 0}.hidden{display:none!important}.result-head{text-align:center;padding:10px 0 18px}.trophy{font-size:54px}.score{font-size:3.3rem;font-weight:900;line-height:1;color:var(--blue);margin:8px}.predikat{display:inline-block;background:#e6f6ed;color:#20744d;border-radius:99px;padding:8px 15px;font-weight:850}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f5fafb;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}.stat b{display:block;font-size:1.45rem;color:var(--navy)}.stat span{font-size:.8rem;color:var(--muted)}.review{border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:12px}.review h3{font-size:1rem;margin:0 0 9px;color:var(--navy)}.review p{margin:6px 0;line-height:1.5;font-size:.92rem}.correct{color:#20744d;font-weight:800}.wrong{color:#b34b3f;font-weight:800}.explain{color:#536d79}.footer{text-align:center;color:#76909b;font-size:.78rem;padding:18px 0 0}.notice{background:#fff8e8;border:1px solid #f4e2b6;border-radius:12px;padding:12px 14px;color:#765b22;font-size:.84rem;line-height:1.5;margin-top:16px}
+@media(max-width:600px){.shell{padding:13px 12px 28px}.hero{padding:23px 21px;min-height:205px}.hero-art{font-size:48px;right:18px;bottom:9px;opacity:.55}.panel{padding:19px;border-radius:18px}.actions{align-items:stretch}.actions .btn{padding:12px 14px}.stats{gap:7px}.stat{padding:11px 6px}.stat b{font-size:1.2rem}.tag{font-size:.68rem}}
+@media print{body{background:white}.top,.hero,.actions,.footer button{display:none!important}.shell{max-width:100%;padding:0}.panel{box-shadow:none;border:0}.review{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><div class="brand"><div class="brand-mark">✦</div><span>RUANG BELAJAR IPAS</span></div><span class="tag">KELAS SD · ASESMEN DIGITAL</span></div>
+  <header class="hero">
+    <div class="eyebrow">ASESMEN PEMBELAJARAN IPAS</div>
+    <h1>Menjelajahi Kearifan Lokal<br>melalui Tradisi Maras Taun</h1>
+    <p>Mengenal budaya, nilai kebersamaan, dan kegiatan ekonomi masyarakat Belitung. Baca setiap soal dengan teliti dan pilih jawaban terbaik.</p>
+    <div class="hero-art" aria-hidden="true">🌊 🌾</div>
+  </header>
+
+  <section class="panel" id="start">
+    <h2 class="section-title">Selamat datang, peserta didik!</h2>
+    <p class="sub">Isi nama terlebih dahulu sebelum memulai asesmen. Kerjakan 10 soal pilihan ganda secara mandiri.</p>
+    <label class="field-label" for="studentName">Nama lengkap</label>
+    <input class="name-input" id="studentName" type="text" maxlength="60" placeholder="Tuliskan nama kamu..." autocomplete="name">
+    <div class="notice">📌 Setiap jawaban benar bernilai 10 poin. Nilai tertinggi adalah 100. Kamu dapat kembali ke soal sebelumnya sebelum mengumpulkan jawaban.</div>
+    <div class="actions"><span></span><button class="btn primary" id="startBtn">Mulai Asesmen →</button></div>
+  </section>
+
+  <section class="panel hidden" id="quiz">
+    <div class="progress-wrap"><span id="progressText">Soal 1 dari 10</span><span id="progressPct">10%</span></div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="q-top"><span class="q-number" id="qNumber">SOAL 01</span><span class="topic" id="topic">Keragaman Budaya</span></div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <p class="hint">Pilih satu jawaban yang menurutmu paling tepat.</p>
+    <div class="actions">
+      <button class="btn secondary" id="prevBtn">← Sebelumnya</button>
+      <div class="actions-right"><button class="btn primary" id="nextBtn">Selanjutnya →</button><button class="btn green hidden" id="finishBtn">Selesaikan ✓</button></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <div class="result-head">
+      <div class="trophy">🏆</div>
+      <h2 class="section-title">Asesmen selesai!</h2>
+      <p class="sub" id="resultName"></p>
+      <div class="score" id="score">0</div>
+      <div class="predikat" id="grade">Terus Semangat!</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="rightCount">0</b><span>Jawaban benar</span></div>
+      <div class="stat"><b id="wrongCount">0</b><span>Jawaban salah</span></div>
+      <div class="stat"><b>10</b><span>Total soal</span></div>
+    </div>
+    <h2 class="section-title">Pembahasan setiap soal</h2>
+    <p class="sub">Pelajari kembali jawaban dan penjelasan singkat berikut.</p>
+    <div id="reviewList"></div>
+    <div class="actions"><button class="btn secondary" id="printBtn">Cetak Hasil</button><button class="btn primary" id="restartBtn">Ulangi Asesmen ↻</button></div>
+  </section>
+  <div class="footer">Belajar budaya lokal, menghargai kebinekaan, dan mengenal kehidupan masyarakat. 🌱</div>
+</div>
+<script>
+const questions = [
+ {topic:"Keragaman Budaya",q:"Di wilayah manakah tradisi Maras Taun dikenal sebagai tradisi masyarakat Melayu?",a:["Pulau Belitung","Pulau Bali","Pulau Sumatra bagian utara","Pulau Jawa bagian barat"],c:0,e:"Maras Taun merupakan tradisi turun-temurun masyarakat Melayu Belitung."},
+ {topic:"Keragaman Budaya",q:"Maras Taun merupakan tradisi yang diwariskan dari generasi ke generasi oleh masyarakat ....",a:["Melayu Belitung","Minangkabau","Betawi","Dayak"],c:0,e:"Tradisi Maras Taun diwariskan secara turun-temurun dalam kehidupan masyarakat Melayu Belitung."},
+ {topic:"Keragaman Budaya",q:"Apa hubungan tradisi Maras Taun dengan keragaman budaya Indonesia?",a:["Menunjukkan bahwa setiap daerah memiliki budaya yang perlu dihargai","Membuktikan semua daerah memiliki tradisi yang sama","Mengajarkan kita meninggalkan budaya daerah","Menunjukkan budaya daerah tidak penting"],c:0,e:"Maras Taun adalah salah satu contoh kekayaan budaya daerah yang menjadi bagian dari kebinekaan Indonesia."},
+ {topic:"Nilai Kearifan Lokal",q:"Salah satu nilai yang tampak dalam pelaksanaan Maras Taun sebagai ungkapan kepada Tuhan atas hasil yang diperoleh adalah ....",a:["Rasa syukur","Persaingan","Kesombongan","Kemalasan"],c:0,e:"Rasa syukur diwujudkan melalui ungkapan terima kasih atas hasil dan kebaikan yang diterima."},
+ {topic:"Nilai Kearifan Lokal",q:"Ketika warga bersama-sama menyiapkan kegiatan Maras Taun, nilai yang ditunjukkan adalah ....",a:["Gotong royong","Mementingkan diri sendiri","Bersaing","Bekerja sendiri-sendiri"],c:0,e:"Gotong royong berarti bekerja bersama untuk menyelesaikan pekerjaan demi kepentingan bersama."},
+ {topic:"Nilai Kearifan Lokal",q:"Jika warga perlu menentukan persiapan acara bersama, cara yang sesuai dengan nilai musyawarah adalah ....",a:["Membicarakan dan menyepakati keputusan bersama","Memutuskan sendiri tanpa mendengar warga","Memaksakan pendapat pribadi","Membiarkan orang lain menyelesaikannya"],c:0,e:"Musyawarah mengutamakan pembicaraan bersama agar keputusan dapat diterima dan dijalankan bersama."},
+ {topic:"Nilai Kearifan Lokal",q:"Sikap menjaga alam yang sesuai dengan kearifan lokal adalah ....",a:["Menjaga kebersihan lingkungan dan tidak merusak alam","Membuang sampah ke sungai","Merusak tanaman di sekitar kampung","Mengambil hasil alam tanpa peduli kelestariannya"],c:0,e:"Menjaga alam berarti merawat lingkungan agar tetap bersih dan lestari."},
+ {topic:"Nilai Kearifan Lokal",q:"Dalam semangat Sepintu Sedulang, warga dapat mempererat kebersamaan melalui kegiatan ....",a:["Makan bersama dan saling berbagi hidangan","Makan sendiri-sendiri dan tidak berbagi","Menyimpan semua makanan untuk diri sendiri","Menghindari kegiatan bersama"],c:0,e:"Sepintu Sedulang menggambarkan kebersamaan dan semangat berbagi, salah satunya melalui makan bersama."},
+ {topic:"Kegiatan Ekonomi",q:"Dalam kegiatan ekonomi masyarakat, petani yang menanam dan menghasilkan padi disebut ....",a:["Produsen","Konsumen","Pembeli","Penonton"],c:0,e:"Petani menjadi produsen karena menghasilkan padi melalui kegiatan bercocok tanam."},
+ {topic:"Kegiatan Ekonomi",q:"Setelah panen, hasil padi dapat masuk ke alur kegiatan ekonomi. Contoh pelaku ekonomi lain yang mendukung kehidupan masyarakat dan tradisi lokal adalah ....",a:["Pedagang makanan tradisional, pelaku wisata, dan ekonomi kreatif","Orang yang merusak lingkungan","Orang yang tidak melakukan kegiatan ekonomi","Hanya penonton kegiatan"],c:0,e:"Hasil panen dapat diteruskan melalui penjualan, sementara pedagang makanan seperti gangan dan lakso serta pelaku wisata dan ekonomi kreatif ikut menggerakkan ekonomi masyarakat."}
+];
+let current=0, answers=Array(questions.length).fill(null), student="";
+const $=id=>document.getElementById(id);
+$("startBtn").addEventListener("click",()=>{
+ student=$("studentName").value.trim();
+ if(!student){$("studentName").focus();$("studentName").style.borderColor="#c75b4c";return;}
+ $("start").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuestion();
+});
+$("studentName").addEventListener("input",()=>$("studentName").style.borderColor="");
+function renderQuestion(){
+ const item=questions[current], n=current+1;
+ $("progressText").textContent=`Soal ${n} dari 10`; $("progressPct").textContent=`${n*10}%`;
+ $("progressBar").style.width=`${n*10}%`; $("qNumber").textContent=`SOAL ${String(n).padStart(2,"0")}`;
+ $("topic").textContent=item.topic; $("question").textContent=item.q;
+ $("options").innerHTML="";
+ item.a.forEach((choice,i)=>{
+  const el=document.createElement("button");el.type="button";el.className="option"+(answers[current]===i?" selected":"");
+  el.setAttribute("aria-pressed",answers[current]===i?"true":"false");
+  const letter=document.createElement("span");letter.className="letter";letter.textContent="ABCD"[i];
+  const txt=document.createElement("span");txt.textContent=choice;el.append(letter,txt);
+  el.addEventListener("click",()=>{answers[current]=i;renderQuestion();});$("options").append(el);
+ });
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").classList.toggle("hidden",current===9);$("finishBtn").classList.toggle("hidden",current!==9);
+}
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(answers[current]===null){alert("Pilih salah satu jawaban terlebih dahulu.");return;}if(current<9){current++;renderQuestion();}});
+$("finishBtn").addEventListener("click",()=>{
+ if(answers[current]===null){alert("Pilih jawaban untuk soal terakhir terlebih dahulu.");return;}
+ if(answers.some(a=>a===null)){alert("Masih ada soal yang belum dijawab. Periksa kembali jawabanmu.");return;}
+ showResult();
+});
+function showResult(){
+ let correct=0;questions.forEach((q,i)=>{if(answers[i]===q.c)correct++;});
+ const score=correct*10;let grade=score>=90?"Sangat Baik 🌟":score>=80?"Baik 👍":score>=70?"Cukup Baik 🙂":score>=60?"Perlu Berlatih 💪":"Ayo Belajar Lagi 🌱";
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("resultName").textContent=`Hasil belajar: ${student}`;$("score").textContent=score;
+ $("grade").textContent=grade;$("rightCount").textContent=correct;$("wrongCount").textContent=10-correct;
+ $("reviewList").innerHTML="";
+ questions.forEach((q,i)=>{
+  const ok=answers[i]===q.c, card=document.createElement("article");card.className="review";
+  const h=document.createElement("h3");h.textContent=`${i+1}. ${q.q}`;
+  const status=document.createElement("p");status.className=ok?"correct":"wrong";status.textContent=ok?"✓ Jawabanmu benar":"✗ Jawabanmu belum tepat";
+  const yours=document.createElement("p");yours.textContent=`Jawaban kamu: ${"ABCD"[answers[i]]}. ${q.a[answers[i]]}`;
+  const right=document.createElement("p");right.className="correct";right.textContent=`Jawaban benar: ${"ABCD"[q.c]}. ${q.a[q.c]}`;
+  const exp=document.createElement("p");exp.className="explain";exp.textContent=`Pembahasan: ${q.e}`;
+  card.append(h,status,yours,right,exp);$("reviewList").append(card);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("restartBtn").addEventListener("click",()=>{current=0;answers=Array(10).fill(null);$("result").classList.add("hidden");$("start").classList.remove("hidden");$("studentName").value=student;$("progressBar").style.width="0";window.scrollTo({top:0,behavior:"smooth"});});
+$("printBtn").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
